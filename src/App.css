@@ -1,4 +1,31 @@
 .App {
-  font-size: x-large;
-  margin-left: 20px;
+  margin: 8px 16px 24px;
+  color: #111;
+  background: #fff;
+}
+
+.App h1 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 12px 0 18px;
+}
+
+.App input {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  padding: 2px 4px;
+}
+
+.App ul {
+  margin-top: 18px;
+  padding-left: 40px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.App li {
+  margin: 2px 0;
 }
