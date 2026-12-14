@@ -16,12 +16,12 @@ function App() {
 
     const timeoutId = setTimeout(() => {
       fetch(
-        `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(keyword)}`
+        `https://openlibrary.org/search.json?q=${encodeURIComponent(keyword)}`
       )
         .then((response) => response.json())
         .then((data) => {
           if (!ignore) {
-            setBooks(Array.isArray(data.items) ? data.items : []);
+            setBooks(Array.isArray(data.docs) ? data.docs : []);
           }
         })
         .catch(() => {
@@ -46,7 +46,7 @@ function App() {
       />
       <ul>
         {books.map((book) => (
-          <li key={book.id}>{book.volumeInfo?.title}</li>
+          <li key={book.key}>{book.title}</li>
         ))}
       </ul>
     </div>
