@@ -14,23 +14,26 @@ function App() {
 
     let ignore = false;
 
-    fetch(
-      `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(keyword)}`
-    )
-      .then((response) => response.json())
-      .then((data) => {
-        if (!ignore) {
-          setBooks(Array.isArray(data.items) ? data.items : []);
-        }
-      })
-      .catch(() => {
-        if (!ignore) {
-          setBooks([]);
-        }
-      });
+    const timeoutId = setTimeout(() => {
+      fetch(
+        `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(keyword)}`
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          if (!ignore) {
+            setBooks(Array.isArray(data.items) ? data.items : []);
+          }
+        })
+        .catch(() => {
+          if (!ignore) {
+            setBooks([]);
+          }
+        });
+    }, 500);
 
     return () => {
       ignore = true;
+      clearTimeout(timeoutId);
     };
   }, [query]);
 
